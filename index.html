@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuSmart | Smart Document Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span>Docu</span><b>Smart</b></a>
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#dashboard" class="nav-link active" data-target="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+            <a href="#documents" class="nav-link" data-target="documents"><span class="nav-icon">▤</span>Documents</a>
+            <a href="#invoice-register" class="nav-link" data-target="invoice-register"><span class="nav-icon">▥</span>Invoice Register</a>
+            <a href="#upload" class="nav-link" data-target="upload"><span class="nav-icon">＋</span>Upload Invoice</a>
+            <a href="#reports" class="nav-link" data-target="reports"><span class="nav-icon">▥</span>Reports</a>
+            <a href="#settings" class="nav-link" data-target="settings"><span class="nav-icon">⚙</span>Settings</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-footer-icon">DS</div><div><strong>DocuSmart</strong><small>Document workspace</small></div></div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="currentPageName">Dashboard</strong></div>
+            <div class="topbar-right"><span class="demo-label">LIVE DATABASE</span><div class="avatar" id="topAvatar">U</div><span class="top-user" id="topUserName">User</span></div>
+        </header>
+
+        <section class="page-section active-page" id="dashboard">
+            <div class="page-heading">
+                <div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">Your document and expense overview.</p></div>
+                <button class="primary-button" data-go="upload">＋ Upload document</button>
+            </div>
+            <div class="stats-grid">
+                <article class="stat-card"><div class="stat-top"><span>Total Documents</span><span class="stat-icon blue">▤</span></div><h2 id="totalDocuments">0</h2><p class="stat-note">All uploaded documents</p></article>
+                <article class="stat-card"><div class="stat-top"><span>OCR Completed</span><span class="stat-icon green">✓</span></div><h2 id="processedDocuments">0</h2><p class="stat-note">Successfully read by OCR</p></article>
+                <article class="stat-card"><div class="stat-top"><span>Pending Review</span><span class="stat-icon amber">◷</span></div><h2 id="pendingDocuments">0</h2><p class="stat-note">Awaiting human verification</p></article>
+                <article class="stat-card"><div class="stat-top"><span>Total Expenses</span><span class="stat-icon purple">₹</span></div><h2 id="totalExpenses">₹0</h2><p class="stat-note">Sum of recorded amounts</p></article>
+            </div>
+            <div class="content-grid dashboard-grid">
+                <article class="panel">
+                    <div class="panel-heading"><div><h2>Recent Documents</h2><p class="muted">Your latest uploaded documents.</p></div><button class="text-button" data-go="documents">View all →</button></div>
+                    <div class="table-wrap"><table><thead><tr><th>DOCUMENT</th><th>SUPPLIER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentDocumentsBody"></tbody></table></div>
+                </article>
+                <article class="panel quick-panel">
+                    <div class="panel-heading"><div><h2>Quick Actions</h2><p class="muted">Common tasks</p></div></div>
+                    <button class="quick-action" data-go="upload"><span class="quick-icon">↑</span><span><strong>Upload invoice</strong><small>Add a PDF or image</small></span><b>→</b></button>
+                    <button class="quick-action" data-go="documents"><span class="quick-icon">▤</span><span><strong>Manage documents</strong><small>Search and review files</small></span><b>→</b></button>
+                    <button class="quick-action" data-go="reports"><span class="quick-icon">▥</span><span><strong>View reports</strong><small>Explore expense summaries</small></span><b>→</b></button>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="documents">
+            <div class="page-heading"><div><p class="eyebrow">LIBRARY</p><h1>Documents</h1><p class="muted">Search, review and manage your uploaded documents.</p></div><button class="primary-button" data-go="upload">＋ Upload document</button></div>
+            <article class="panel">
+                <div class="toolbar">
+                    <div class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Search filename, supplier or invoice number..." aria-label="Search documents"></div>
+                    <select id="statusFilter" aria-label="Filter by review status"><option value="all">All review statuses</option><option value="Pending">Pending review</option><option value="Reviewed">Reviewed</option></select>
+                    <select id="typeFilter" aria-label="Filter by file type"><option value="all">All file types</option><option value="PDF">PDF</option><option value="Image">Image</option></select>
+                    <input type="date" id="dateFrom" aria-label="From date" title="From date">
+                    <input type="date" id="dateTo" aria-label="To date" title="To date">
+                </div>
+                <div class="table-wrap"><table><thead><tr><th>DOCUMENT</th><th>SUPPLIER</th><th>DATE</th><th>AMOUNT</th><th>REVIEW</th><th>OCR</th><th>ACTIONS</th></tr></thead><tbody id="documentTable"></tbody></table></div>
+                <div class="empty-state hidden" id="emptyDocuments"><div>▤</div><h3>No documents found</h3><p>Try changing your search or filters, or upload a document.</p></div>
+                <div class="table-footer"><span id="documentCount">Showing 0 documents</span><span>Live records · MySQL database</span></div>
+            </article>
+        </section>
+
+        <!-- INVOICE REGISTER -->
+<section class="page-section" id="invoice-register">
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">FINANCIAL RECORDS</p>
+            <h1>Invoice Register</h1>
+            <p class="muted">
+                View all uploaded invoices and their extracted information in one place.
+            </p>
+        </div>
+
+        <button class="primary-button" data-go="upload">
+            ＋ Upload Invoice
+        </button>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span>Total Records</span>
+                <span class="stat-icon blue">▤</span>
+            </div>
+            <h2 id="registerTotalDocuments">0</h2>
+            <p class="stat-note">All uploaded documents</p>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <span>Total Invoice Amount</span>
+                <span class="stat-icon purple">₹</span>
+            </div>
+            <h2 id="registerGrandTotal">₹0</h2>
+            <p class="stat-note">Sum of recorded amounts</p>
+        </article>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>All Invoice Records</h2>
+                <p class="muted">
+                    Extracted details from your uploaded documents.
+                </p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DOCUMENT</th>
+                        <th>COMPANY / SUPPLIER</th>
+                        <th>INVOICE NUMBER</th>
+                        <th>DATE</th>
+                        <th>AMOUNT</th>
+                        <th>OCR STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="invoiceRegisterTable">
+                    <tr>
+                        <td colspan="7">Loading invoice records...</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr class="invoice-total-row">
+                        <td colspan="4"><strong>GRAND TOTAL</strong></td>
+                        <td id="invoiceRegisterTableTotal">
+                            <strong>₹0</strong>
+                        </td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="invoiceRegisterCount">0 records</span>
+            <span>Automatically calculated from saved records</span>
+        </div>
+
+    </article>
+
+</section>
+
+        <section class="page-section" id="upload">
+            <div class="page-heading"><div><p class="eyebrow">ADD TO LIBRARY</p><h1>Upload Invoice</h1><p class="muted">Upload a PDF or image for storage and OCR processing.</p></div></div>
+            <div class="upload-layout">
+                <article class="panel upload-panel">
+                    <div class="drop-zone" id="uploadBox" tabindex="0" role="button" aria-label="Choose or drop a document">
+                        <div class="upload-symbol">↑</div><h2>Drag and drop your file here</h2><p class="muted">or browse files from your computer</p>
+                        <button type="button" class="primary-button" id="browseButton">Browse files</button>
+                        <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden>
+                        <p class="file-hint">Supported formats: PDF, JPG, PNG · Maximum size: 10 MB</p>
+                    </div>
+                    <div class="selected-file hidden" id="selectedFile"><div class="file-type-icon" id="selectedFileIcon">PDF</div><div class="selected-file-info"><strong id="selectedFileName"></strong><small id="selectedFileSize"></small></div><button class="icon-button" id="removeSelectedFile" aria-label="Remove selected file">✕</button></div>
+                    <div class="upload-fields">
+                        <div class="field"><label for="supplierInput">Supplier name <span>(optional; OCR can identify it)</span></label><input id="supplierInput" type="text" placeholder="e.g. ABC Traders"></div>
+                        <div class="field"><label for="invoiceDate">Invoice date <span>(optional)</span></label><input id="invoiceDate" type="date"></div>
+                        <div class="field"><label for="invoiceAmount">Invoice amount (₹) <span>(optional)</span></label><input id="invoiceAmount" type="number" min="0" step="0.01" placeholder="e.g. 15000"></div>
+                    </div>
+                    <div class="upload-actions"><p class="muted" id="uploadMessage" role="status">Select a file to continue.</p><button class="primary-button" id="addDocumentButton" disabled>Add to documents</button></div>
+                </article>
+                <aside class="panel upload-info"><h3>What happens next?</h3><ol><li><b>Choose a file</b><span>Select an invoice or receipt in PDF, JPG or PNG format.</span></li><li><b>OCR reads the document</b><span>Text and possible invoice details are extracted automatically.</span></li><li><b>Review the results</b><span>Check and correct extracted information before marking it reviewed.</span></li></ol><div class="notice"><strong>Document privacy</strong><p>Files are stored in your backend uploads folder and document details are stored in MySQL on your computer.</p></div></aside>
+            </div>
+        </section>
+
+        <section class="page-section" id="reports">
+            <div class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Reports & Analytics</h1><p class="muted">Calculated from your actual MySQL documents.</p></div><span class="period-label">All records</span></div>
+            <div class="stats-grid report-stats">
+                <article class="stat-card"><div class="stat-top"><span>Total Expenses</span><span class="stat-icon purple">₹</span></div><h2 id="reportTotalExpenses">₹0</h2><p class="stat-note">Sum of recorded amounts</p></article>
+                <article class="stat-card"><div class="stat-top"><span>Average Invoice</span><span class="stat-icon blue">∅</span></div><h2 id="averageInvoice">₹0</h2><p class="stat-note">Average of non-zero amounts</p></article>
+                <article class="stat-card"><div class="stat-top"><span>Highest Invoice</span><span class="stat-icon amber">↑</span></div><h2 id="highestInvoice">₹0</h2><p class="stat-note" id="highestSupplier">—</p></article>
+                <article class="stat-card"><div class="stat-top"><span>OCR Success Rate</span><span class="stat-icon green">✓</span></div><h2 id="processingRate">0%</h2><p class="stat-note">Documents OCR completed</p></article>
+            </div>
+            <div class="content-grid reports-grid">
+                <article class="panel"><div class="panel-heading"><div><h2>Expenses by supplier</h2><p class="muted">Based on recorded amounts.</p></div></div><div id="supplierReport" class="supplier-report"></div></article>
+                <article class="panel"><div class="panel-heading"><div><h2>Document status</h2><p class="muted">Review activity</p></div></div><div class="status-summary"><div class="donut-chart" id="statusDonut"><div><strong id="donutTotal">0</strong><small>Documents</small></div></div><div class="legend"><p><i class="legend-dot processed-dot"></i>Reviewed <strong id="reportProcessed">0</strong></p><p><i class="legend-dot pending-dot"></i>Pending <strong id="reportPending">0</strong></p></div></div></article>
+            </div>
+            <article class="panel"><div class="panel-heading"><div><h2>Monthly expense trend</h2><p class="muted">Calculated from invoice dates and recorded amounts.</p></div></div><div class="monthly-chart" id="monthlyChart"></div></article>
+        </section>
+
+        <section class="page-section" id="settings">
+            <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="muted">Manage your profile and application preferences.</p></div></div>
+            <div class="settings-stack">
+                <article class="panel settings-panel"><div class="panel-heading"><div><h2>Profile information</h2><p class="muted">Your basic account and company details.</p></div></div><div class="form-grid"><div class="field"><label for="userName">Full name</label><input id="userName" type="text" value="User"></div><div class="field"><label for="userEmail">Email address</label><input id="userEmail" type="email" placeholder="you@example.com"></div><div class="field"><label for="companyName">Company name</label><input id="companyName" type="text" placeholder="Your company"></div><div class="field"><label for="userPhone">Phone number</label><input id="userPhone" type="tel" placeholder="Your phone number"></div></div></article>
+                <article class="panel settings-panel"><div class="panel-heading"><div><h2>Notifications</h2><p class="muted">Choose which updates you want to receive.</p></div></div><label class="setting-option"><span><strong>Processing completed</strong><small>Notify me when document processing is complete.</small></span><input type="checkbox" id="processingNotification" checked></label><label class="setting-option"><span><strong>Pending review</strong><small>Notify me when a document needs verification.</small></span><input type="checkbox" id="pendingNotification" checked></label></article>
+                <article class="panel settings-panel"><div class="panel-heading"><div><h2>Document preferences</h2><p class="muted">Choose a preferred format for your workspace.</p></div></div><div class="field compact-field"><label for="defaultFormat">Preferred document format</label><select id="defaultFormat"><option value="PDF">PDF</option><option value="JPG">JPG</option><option value="PNG">PNG</option></select></div></article>
+                <div class="settings-save"><p id="settingsMessage" role="status"></p><button class="primary-button" id="saveSettings">Save settings</button></div>
+            </div>
+        </section>
+        <footer class="app-footer">DocuSmart <span>·</span> Smart Document Management <span>·</span> Local Python + MySQL application</footer>
+    </main>
+</div>
+
+<dialog id="documentDialog" class="document-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">DOCUMENT REVIEW</p><h2 id="dialogTitle">Document</h2></div><button class="icon-button" id="closeDialog" aria-label="Close">✕</button></div>
+    <div id="dialogContent" class="dialog-content"></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
